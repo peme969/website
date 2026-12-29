@@ -113,6 +113,10 @@
    pageRef = "/privacy"
    weight = 450
  [[footer]]
+   name = "Terms"
+   pageRef = "/terms"
+   weight = 460
+ [[footer]]
    name = "Sitemap"
    pre = "sitemap"
    url = "/sitemap.xml"
