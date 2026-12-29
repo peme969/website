@@ -63,6 +63,10 @@ As far as the law allows, I'm not liable for any loss or damage that comes from 
 
 The [privacy policy](/privacy/) explains what the site collects and why.
 
+## Governing law
+
+These terms are governed by the laws of the United States and of the US state where I live, without regard to conflict of law rules.
+
 ## Changes
 
 If these terms change, I'll update this page and the date at the top. Using the site after a change means you accept the new terms.
