@@ -61,7 +61,7 @@
   var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Switch on headings and project pictures as they come into view
-  var lights = document.querySelectorAll(".lights, .project");
+  var lights = document.querySelectorAll(".lights, .project, .activity");
   if ("IntersectionObserver" in window && !still) {
     var seen = new IntersectionObserver(function (entries) {
       entries.filter(function (e) { return e.isIntersecting; }).forEach(function (e, n) {
@@ -74,6 +74,14 @@
   } else {
     lights.forEach(function (el) { el.classList.add("on"); });
   }
+
+  // Point at a day in the activity calendar to read it. On phones, start at today.
+  document.querySelectorAll(".activity").forEach(function (box) {
+    var strip = box.querySelector(".activity-scroll"), note = box.querySelector(".activity-day");
+    strip.scrollLeft = strip.scrollWidth;
+    strip.addEventListener("pointerover", function (e) { note.textContent = e.target.dataset.day || note.dataset.total; });
+    strip.addEventListener("pointerleave", function (e) { if (e.pointerType !== "touch") note.textContent = note.dataset.total; });
+  });
 
   // The lattice glows under the pointer, and the pineapple and icons lean toward it
   var hero = document.querySelector(".hero");

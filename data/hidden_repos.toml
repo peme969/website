@@ -1,0 +1,3 @@
+# Repos to leave out of "More on GitHub" on /projects/. Projects that already have
+# a picture there, forks and repos without a description are left out by themselves.
+names = ["peme969", "peme969.github.io", "website", "about-me-shortly", ".fyi", "my-repo-views-counter", "AutoTyper-test", "hypria-api"]

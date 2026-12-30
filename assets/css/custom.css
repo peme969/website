@@ -187,6 +187,41 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 .projects .project-links { display: flex; flex-wrap: wrap; gap: .25rem 1.4rem; margin-top: .7rem; }
 .projects .project-links a { display: inline-flex; align-items: center; gap: .4rem; }
 
+/* Stars, forks and languages */
+.project-title { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.repo-facts { display: flex; flex: none; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; margin: 0 !important; font-size: 1rem; color: var(--soft); }
+.repo-facts > * { display: inline-flex; align-items: center; gap: .35rem; }
+.repo-facts a, .plain-page .prose .repo-facts a { color: var(--soft); font-weight: 500; text-decoration: none; transition: color .2s; }
+.repo-facts a:hover, .plain-page .prose .repo-facts a:hover { color: var(--accent); }
+.repo-facts a:hover .icon { transform: rotate(-72deg) scale(1.2); }
+.repo-facts .icon { transition: transform .35s; }
+.language i { width: .7rem; height: .7rem; border-radius: 50%; outline: 1px solid var(--line); }
+.plain-page .prose .repos { max-width: none; margin: .5rem 0 0; padding: 0; list-style: none; }
+.repos li { display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem 2rem; margin: 0; padding: .9rem 0 !important; border-bottom: 1px solid var(--line); }
+.repos li:last-child { border: 0; }
+.repos h3 { margin: 0; font-size: 1.3rem; line-height: 1.3; }
+.plain-page .prose .repos h3 a { color: var(--ink); font-weight: 400; text-decoration: none; }
+.plain-page .prose .repos h3 a:hover { color: var(--accent); text-decoration: underline; }
+.repos li p { margin: .15rem 0 0; max-width: 42rem; line-height: 1.5; }
+.repos .repo-facts { padding-top: .25rem; }
+
+/* Activity calendar */
+.activity-scroll { overflow-x: auto; scrollbar-width: thin; }
+.activity svg { display: block; width: 100%; min-width: 46rem; height: auto; }
+.activity text { font: 500 11px Figtree, sans-serif; fill: var(--soft); }
+.activity path { fill: rgb(var(--color-primary-500)); transform-box: fill-box; transform-origin: center; }
+.dark .activity path { fill: rgb(var(--color-primary-400)); }
+.activity .l0, .dark .activity .l0 { fill: var(--line); }
+.activity .l1 { fill-opacity: .38; } .activity .l2 { fill-opacity: .6; } .activity .l3 { fill-opacity: .82; }
+.activity-scroll path { transition: transform .12s; }
+.activity-scroll path:hover { transform: scale(1.45); stroke: var(--ink); stroke-width: 1; }
+.js .activity:not(.on) .activity-scroll path { opacity: .15; }
+.js .activity.on .activity-scroll path:not(.l0) { animation: start .6s linear backwards; animation-delay: calc(var(--w) * 22ms); }
+.activity-foot { display: flex; justify-content: space-between; gap: 1rem; margin-top: .75rem; color: var(--soft); }
+.activity-foot p { margin: 0 !important; }
+.activity-key { display: flex; align-items: center; gap: .5rem; }
+.activity-key svg { width: 5rem !important; min-width: 0 !important; }
+
 /* Tools and contact links */
 .plain-page .prose .tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr)); gap: .75rem; max-width: none; margin: 1rem 0 0; padding: 0; list-style: none; }
 .plain-page .prose .contact { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
@@ -209,7 +244,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 
 /* About, projects, now, uses, 404 */
 .plain-page h1 { font-size: clamp(2.75rem, 7vw, 4.25rem); line-height: 1.05; margin-bottom: 1.5rem; }
-.plain-page .prose > p, .plain-page .prose > ul:not(.projects):not(.tools) { max-width: 42rem; }
+.plain-page .prose > p, .plain-page .prose > ul:not(.projects):not(.tools):not(.repos) { max-width: 42rem; }
 .plain-page .prose { max-width: none; }
 .plain-page .prose h2 { margin-top: 2.25rem; font-size: 1.75rem; }
 .lost p { max-width: 34rem; }
@@ -239,6 +274,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
   .projects { grid-template-columns: 1fr; }
   .projects .project:first-child { flex-direction: column; align-items: stretch; gap: 1rem; }
   .projects .project:first-child .project-image { flex: none; }
+  .repos li { flex-direction: column; }
   .projects .project:first-child h3 { font-size: 1.6rem; }
   .hero { --mx: 50vw; --my: 15rem; }
   .hero::after { opacity: .3; -webkit-mask-image: radial-gradient(circle 11rem at var(--mx) var(--my), #000, transparent); mask-image: radial-gradient(circle 11rem at var(--mx) var(--my), #000, transparent); }
@@ -252,5 +288,5 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outlin
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto !important; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .js .lights:not(.on), .js .project:not(.on) .project-image { opacity: 1; }
+  .js .lights:not(.on), .js .project:not(.on) .project-image, .js .activity:not(.on) .activity-scroll path { opacity: 1; }
 }

@@ -1,0 +1,23 @@
+{{- /* One diamond a day, like the pineapple's skin. Numbers come from data/github.json. */ -}}
+{{- with site.Data.github -}}
+{{- $last := index .days (sub (len .days) 1) -}}
+{{- $width := add (mul (add (int (index $last 0)) 1) 14) 8 -}}
+<div class="activity">
+  <div class="activity-scroll" tabindex="0" role="group" aria-label="Contribution calendar">
+    <svg viewBox="0 0 {{ $width }} 120" role="img" aria-label="{{ lang.FormatNumber 0 .contributions }} contributions on GitHub in the last year">
+      {{- $month := "" }}{{ $free := 0 }}{{ $first := index .days 0 }}
+      {{- /* A few days left over from a month at the start get no label */ -}}
+      {{- if gt (int (time.Format "2" (index $first 2))) 14 }}{{ $month = time.Format "Jan" (index $first 2) }}{{ end }}
+      {{- range .days }}
+      {{- $x := add (mul (int (index . 0)) 14) 9 }}{{ $name := time.Format "Jan" (index . 2) }}
+      {{- if ne $name $month }}{{ if and (ge $x $free) (lt $x (sub $width 24)) }}<text x="{{ sub $x 6 }}" y="11">{{ $name }}</text>{{ $free = add $x 34 }}{{ end }}{{ $month = $name }}{{ end }}
+      <path class="l{{ index . 4 }}" style="--w:{{ index . 0 }}" d="M{{ $x }} {{ add (mul (int (index . 1)) 14) 20 }}l6.5 6.5-6.5 6.5-6.5-6.500z" data-day="{{ if eq (int (index . 3)) 0 }}No contributions{{ else }}{{ index . 3 }} contribution{{ if ne (int (index . 3)) 1 }}s{{ end }}{{ end }} on {{ time.Format "January 2" (index . 2) }}"/>
+      {{- end }}
+    </svg>
+  </div>
+  <div class="activity-foot">
+    <p class="activity-day" data-total="{{ lang.FormatNumber 0 .contributions }} contributions in the last year">{{ lang.FormatNumber 0 .contributions }} contributions in the last year</p>
+    <p class="activity-key">Less <svg viewBox="0 0 70 14" aria-hidden="true">{{ range seq 0 4 }}<path class="l{{ . }}" d="M{{ add (mul . 14) 7 }} .5l6.5 6.5-6.5 6.5-6.5-6.500z"/>{{ end }}</svg> More</p>
+  </div>
+</div>
+{{- end -}}
