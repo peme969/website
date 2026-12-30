@@ -88,7 +88,7 @@
     function load() {
       if (!still) return show(box.dataset.src);
       // Reduced motion: the same graph without its animation
-      fetch(box.dataset.src).then(function (r) { return r.text(); }).then(function (svg) {
+      fetch(box.dataset.src + "?animate=0").then(function (r) { return r.text(); }).then(function (svg) {
         show(URL.createObjectURL(new Blob([svg.replace(/<animate[^>]*>/g, "")], { type: "image/svg+xml" })));
       }).catch(function () { show(box.dataset.src); });
     }
