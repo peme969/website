@@ -1,6 +1,6 @@
 name: Update GitHub stats
 
-# Saves star counts and the contribution calendar to data/github.json.
+# Saves star and fork counts to data/github.json.
 # The commit makes Cloudflare rebuild the site with the new numbers.
 on:
   schedule:

@@ -61,7 +61,7 @@
   var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Switch on headings and project pictures as they come into view
-  var lights = document.querySelectorAll(".lights, .project, .activity");
+  var lights = document.querySelectorAll(".lights, .project");
   if ("IntersectionObserver" in window && !still) {
     var seen = new IntersectionObserver(function (entries) {
       entries.filter(function (e) { return e.isIntersecting; }).forEach(function (e, n) {
@@ -75,12 +75,27 @@
     lights.forEach(function (el) { el.classList.add("on"); });
   }
 
-  // Point at a day in the activity calendar to read it. On phones, start at today.
-  document.querySelectorAll(".activity").forEach(function (box) {
-    var strip = box.querySelector(".activity-scroll"), note = box.querySelector(".activity-day");
-    strip.scrollLeft = strip.scrollWidth;
-    strip.addEventListener("pointerover", function (e) { note.textContent = e.target.dataset.day || note.dataset.total; });
-    strip.addEventListener("pointerleave", function (e) { if (e.pointerType !== "touch") note.textContent = note.dataset.total; });
+  // Load the activity graph when it comes into view, so the PEME animation isn't missed
+  document.querySelectorAll(".activity-graph").forEach(function (box) {
+    function show(src) {
+      var img = new Image();
+      img.alt = box.dataset.alt;
+      img.className = "nozoom";
+      img.onerror = function () { box.style.aspectRatio = "auto"; box.textContent = "The graph didn't load. My activity is also on my GitHub profile."; };
+      img.src = src;
+      box.replaceChildren(img);
+    }
+    function load() {
+      if (!still) return show(box.dataset.src);
+      // Reduced motion: the same graph without its animation
+      fetch(box.dataset.src).then(function (r) { return r.text(); }).then(function (svg) {
+        show(URL.createObjectURL(new Blob([svg.replace(/<animate[^>]*>/g, "")], { type: "image/svg+xml" })));
+      }).catch(function () { show(box.dataset.src); });
+    }
+    if (!("IntersectionObserver" in window)) return load();
+    new IntersectionObserver(function (entries, watcher) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { watcher.disconnect(); load(); }
+    }, { threshold: 0.4 }).observe(box);
   });
 
   // The lattice glows under the pointer, and the pineapple and icons lean toward it
