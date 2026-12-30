@@ -1,0 +1,7 @@
+{{- $data := .Site.Data.tools -}}
+{{ range $data.groups }}
+<h2>{{ .name }}</h2>
+<ul class="tools">
+  {{ range .tools }}<li>{{ partial "icon.html" . }}<span>{{ index $data.names . }}</span></li>{{ end }}
+</ul>
+{{ end }}

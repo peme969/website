@@ -2,20 +2,12 @@
 title: "Uses"
 description: "The languages, tools and services Peme969 builds with."
 layout: plain
+icon: apple
 ---
 
 I'm pretty comfortable with some of these and still learning others.
 
-## Languages
-
-Python, JavaScript, Go, Ruby, Bash, HTML and CSS.
-
-## Tools
-
-- **Web apps:** Flask, Express and GraphQL
-- **AI:** Ollama
-- **Automation:** GitHub Actions and Zapier
-- **Everything else:** Git, Linux and Firebase
+{{< tools >}}
 
 ## This website
 
@@ -24,3 +16,4 @@ Python, JavaScript, Go, Ruby, Bash, HTML and CSS.
 - **Comments:** [giscus](https://giscus.app)
 - **View and like counts:** Firebase
 - **Fonts:** Tilt Neon and Figtree
+- **Icons:** [Simple Icons](https://simpleicons.org) and [Font Awesome](https://fontawesome.com)

@@ -2,23 +2,32 @@
   <section class="hero">
     <div class="hero-text">
       <h1>{{ .Site.Params.Author.name }}</h1>
+      <p class="hero-make">I make <span class="sr-only">{{ delimit .Params.make ", " " and " }}.</span><span id="typed" aria-hidden="true" data-words="{{ .Params.make | jsonify }}">{{ delimit .Params.make ", " " and " }}.</span></p>
       <div class="hero-intro">{{ .Content }}</div>
       <p class="hero-actions">
-        <a class="button" href="{{ "/projects/" | relURL }}">See my projects</a>
-        <a href="{{ "/blog/" | relURL }}">Read the blog</a>
+        <a class="button" href="{{ "/projects/" | relURL }}">{{ partial "icon.html" "code" }}See my projects</a>
+        <a href="{{ "/blog/" | relURL }}">{{ partial "icon.html" "pencil" }}Read the blog</a>
+      </p>
+      <p class="hero-social">
+        {{ range .Site.Params.Author.links }}{{ range $icon, $url := . }}<a href="{{ $url }}" rel="me" aria-label="{{ if eq $icon "envelope" }}Email{{ else }}{{ $icon | title }}{{ end }}">{{ partial "icon.html" $icon }}</a>{{ end }}{{ end }}
       </p>
     </div>
-    <button id="sign" class="sign" type="button" aria-label="Switch the pineapple sign on or off (dark or light mode)">{{ partial "pineapple.html" . }}</button>
+    <div class="hero-sign">
+      <button id="sign" class="sign" type="button" aria-label="Switch the pineapple sign on or off (dark or light mode)">{{ partial "pineapple.html" . }}</button>
+      <div class="floaters" aria-hidden="true">
+        {{ range slice "python" "javascript" "githubactions" "cloudflare" "hugo" "git" }}<span>{{ partial "icon.html" . }}</span>{{ end }}
+      </div>
+    </div>
   </section>
 
   <section class="home-section">
-    <div class="section-head"><h2>Projects</h2><a href="{{ "/projects/" | relURL }}">All projects</a></div>
+    <div class="section-head"><h2 class="lights">{{ partial "icon.html" "code" }}Projects</h2><a href="{{ "/projects/" | relURL }}">All projects</a></div>
     {{ partial "projects.html" (dict "items" (first 3 .Site.Data.projects.items)) }}
   </section>
 
   {{ with where .Site.RegularPages "Section" "blog" }}
   <section class="home-section">
-    <div class="section-head"><h2>Latest posts</h2><a href="{{ "/blog/" | relURL }}">All posts</a></div>
+    <div class="section-head"><h2 class="lights">{{ partial "icon.html" "pencil" }}Latest posts</h2><a href="{{ "/blog/" | relURL }}">All posts</a></div>
     {{ range first 3 .ByDate.Reverse }}{{ partial "article-link/simple.html" . }}{{ end }}
   </section>
   {{ end }}

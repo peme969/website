@@ -1,0 +1,5 @@
+<ul class="tools contact">
+  {{ range .Site.Params.Author.links }}{{ range $icon, $url := . }}
+  <li><a href="{{ $url }}" rel="me">{{ partial "icon.html" $icon }}<span>{{ if eq $icon "envelope" }}{{ strings.TrimPrefix "mailto:" $url }}{{ else if eq $icon "github" }}GitHub{{ else if eq $icon "codepen" }}CodePen{{ else }}{{ $icon | title }}{{ end }}</span></a></li>
+  {{ end }}{{ end }}
+</ul>

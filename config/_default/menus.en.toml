@@ -1,23 +1,29 @@
 # Header menu. Every pageRef must match a page in content/.
+# "pre" is an icon from assets/icons/ or themes/blowfish/assets/icons/.
 
 [[main]]
   name = "About"
+  pre = "face"
   pageRef = "/about"
   weight = 1
 [[main]]
   name = "Blog"
+  pre = "pencil"
   pageRef = "/blog"
   weight = 2
 [[main]]
   name = "Projects"
+  pre = "code"
   pageRef = "/projects"
   weight = 3
 [[main]]
   name = "Now"
+  pre = "now"
   pageRef = "/now"
   weight = 4
 [[main]]
   name = "Uses"
+  pre = "apple"
   pageRef = "/uses"
   weight = 5
 

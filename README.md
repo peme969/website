@@ -58,6 +58,7 @@
 | --- | --- |
 | Home page intro | `content/_index.md` |
 | Projects | `data/projects.toml` (the first three are also on the home page) |
+| Languages and tools on Uses | `data/tools.toml` |
 | About, Now and Uses | `content/about`, `content/now`, `content/uses` |
 | Header and footer links | `config/_default/menus.en.toml` |
 | Colors, fonts and layout | `assets/css/custom.css` |

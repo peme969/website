@@ -2,6 +2,7 @@
 title: "Now"
 description: "What Peme969 is working on now."
 layout: plain
+icon: now
 ---
 
 Updated December 30, 2026.

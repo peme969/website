@@ -1,0 +1,34 @@
+# Shown on /uses/. Each icon is assets/icons/<id>.svg. Brand icons: https://simpleicons.org
+
+[[groups]]
+name = "Languages"
+tools = ["python", "javascript", "go", "ruby", "gnubash", "html5", "css"]
+
+[[groups]]
+name = "Building"
+tools = ["flask", "express", "graphql", "firebase", "hugo", "ollama"]
+
+[[groups]]
+name = "Running and automating"
+tools = ["githubactions", "zapier", "cloudflarepages", "cloudflareworkers", "git", "linux"]
+
+[names]
+python = "Python"
+javascript = "JavaScript"
+go = "Go"
+ruby = "Ruby"
+gnubash = "Bash"
+html5 = "HTML"
+css = "CSS"
+flask = "Flask"
+express = "Express"
+graphql = "GraphQL"
+firebase = "Firebase"
+hugo = "Hugo"
+ollama = "Ollama"
+githubactions = "GitHub Actions"
+zapier = "Zapier"
+cloudflarepages = "Cloudflare Pages"
+cloudflareworkers = "Cloudflare Workers"
+git = "Git"
+linux = "Linux"
