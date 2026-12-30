@@ -1,0 +1,25 @@
+<div class="home">
+  <section class="hero">
+    <div class="hero-text">
+      <h1>{{ .Site.Params.Author.name }}</h1>
+      <div class="hero-intro">{{ .Content }}</div>
+      <p class="hero-actions">
+        <a class="button" href="{{ "/projects/" | relURL }}">See my projects</a>
+        <a href="{{ "/blog/" | relURL }}">Read the blog</a>
+      </p>
+    </div>
+    <button id="sign" class="sign" type="button" aria-label="Switch the pineapple sign on or off (dark or light mode)">{{ partial "pineapple.html" . }}</button>
+  </section>
+
+  <section class="home-section">
+    <div class="section-head"><h2>Projects</h2><a href="{{ "/projects/" | relURL }}">All projects</a></div>
+    {{ partial "projects.html" (dict "items" (first 3 .Site.Data.projects.items)) }}
+  </section>
+
+  {{ with where .Site.RegularPages "Section" "blog" }}
+  <section class="home-section">
+    <div class="section-head"><h2>Latest posts</h2><a href="{{ "/blog/" | relURL }}">All posts</a></div>
+    {{ range first 3 .ByDate.Reverse }}{{ partial "article-link/simple.html" . }}{{ end }}
+  </section>
+  {{ end }}
+</div>

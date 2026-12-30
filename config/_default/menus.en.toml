@@ -1,123 +1,53 @@
-# -- Main Menu --
-# The main menu is displayed in the header at the top of the page.
-# Acceptable parameters are name, pageRef, page, url, title, weight.
-# 
-# The simplest menu configuration is to provide:
-#   name = The name to be displayed for this menu link
-#   pageRef = The identifier of the page or section to link to
-#
-# By default the menu is ordered alphabetically. This can be
-# overridden by providing a weight value. The menu will then be
-# ordered by weight from lowest to highest.
-## OLD Blog nested menu (categories, tags, posts)
-#[[main]]
-#  name = "blog"
-#  pre = "pencil"
-#  weight = 2
+# Header menu. Every pageRef must match a page in content/.
 
-#[[main]]
-#  name = "Tags"
-#  parent = "blog"
-#  pre = "tags"
-#  pageRef = "tags"
-#  weight = 2
-
-#[[main]]
-#  name = "Posts"
-#  parent = "blog"
-#  pre = "comment"
-#  pageRef = "posts"
-#  weight = 2
-
-#[[main]]
-#  name = "Categories"
-#  parent = "blog"
-#  pre = "cate"
-#  pageRef = "Categories"
-#  weight = 2
-#_______ ACTUAL MENU STARTS BELOW...
-# About - Blog - Projects - Github Source - /now - /uses
-# Formatted by 1
 [[main]]
-  name = "about"
-  pre = "face"
+  name = "About"
   pageRef = "/about"
   weight = 1
 [[main]]
-  name = "blog"
-  pre = "pencil"
+  name = "Blog"
   pageRef = "/blog"
   weight = 2
 [[main]]
-  name = "projects"
-  pre = "code"
+  name = "Projects"
   pageRef = "/projects"
   weight = 3
 [[main]]
-  name = "/now"
-  pre = "now"
+  name = "Now"
   pageRef = "/now"
   weight = 4
 [[main]]
-  name = "/uses"
-  pre = "apple"
+  name = "Uses"
   pageRef = "/uses"
   weight = 5
-[[main]]
+
+# Footer menu
+
+[[footer]]
   name = "Source"
   pre = "github"
   url = "https://github.com/peme969/website"
-  weight = 6
-[[main]]
+  weight = 100
+[[footer]]
+  name = "Email"
+  pre = "email"
+  url = "mailto:me@peme969.dev"
+  weight = 200
+[[footer]]
+  name = "RSS"
   pre = "rss"
-  pageRef = "/index.xml"
-  weight = 7
-#[[subnavigation]]
-#  name = "An interesting topic"
-#  pageRef = "tags/interesting-topic"
-#  weight = 10
-
-#[[subnavigation]]
-#  name = "My Awesome Category"
-#  pre = "github"
-#  pageRef = "categories/awesome"
-#  weight = 20
-
-# -- Footer Menu --
-# The footer menu is displayed at the bottom of the page, just before
-# the copyright notice. Configure as per the main menu above.
-
-# Formatted by 100
- [[footer]]
-   name = "Blog"
-   pageRef = "/blog"
-   weight = 100
-
- [[footer]]
-   name = "GitHub"
-   pre = "github"
-   url = "https://github.com/peme969"
-   weight = 200
- [[footer]]
-   name = "Contact Me"
-   pre = "email"
-   url = "mailto:me@peme969.dev"
-   weight = 300
- [[footer]]
+  url = "/index.xml"
+  weight = 300
+[[footer]]
   name = "Tags"
   pre = "tags"
   pageRef = "/tags"
   weight = 400
- [[footer]]
-   name = "Privacy"
-   pageRef = "/privacy"
-   weight = 450
- [[footer]]
-   name = "Terms"
-   pageRef = "/terms"
-   weight = 460
- [[footer]]
-   name = "Sitemap"
-   pre = "sitemap"
-   url = "/sitemap.xml"
-   weight = 500
+[[footer]]
+  name = "Privacy"
+  pageRef = "/privacy"
+  weight = 500
+[[footer]]
+  name = "Terms"
+  pageRef = "/terms"
+  weight = 600

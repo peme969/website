@@ -1,0 +1,8 @@
+{{ define "main" }}
+<article class="plain-page lost">
+  <div class="sign-broken">{{ partial "pineapple.html" . }}</div>
+  <h1>Page not found</h1>
+  <p>There's nothing at this address. It may have moved, or the link may have a typo.</p>
+  <p class="hero-actions"><a class="button" href="{{ "/" | relURL }}">Go to the home page</a> <a href="{{ "/blog/" | relURL }}">Read the blog</a></p>
+</article>
+{{ end }}

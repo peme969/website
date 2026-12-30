@@ -1,0 +1,11 @@
+{{- $image := .Resources.GetMatch "*feature*" -}}
+<article class="post-row">
+  <a href="{{ .RelPermalink }}">
+    {{ with $image }}{{ $thumb := .Fill "480x300 q80" }}<img class="nozoom" src="{{ $thumb.RelPermalink }}" width="480" height="300" alt="" loading="lazy">{{ end }}
+    <div>
+      <h3>{{ .Title }}</h3>
+      {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
+      <p class="post-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>, {{ .ReadingTime }} min read</p>
+    </div>
+  </a>
+</article>

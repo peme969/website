@@ -1,0 +1,13 @@
+<link rel="preload" href="/fonts/tilt-neon-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  // Set the palette before the page is drawn. The old site saved "avocado" for
+  // everyone, so it only counts if the visitor picked it.
+  (function () {
+    var palette = "pineapple";
+    try {
+      var saved = localStorage.getItem("theme");
+      if (saved && (saved !== "avocado" || localStorage.getItem("theme-picked"))) palette = saved;
+    } catch (e) {}
+    document.documentElement.setAttribute("data-theme", palette);
+  })();
+</script>

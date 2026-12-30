@@ -1,15 +1,5 @@
-################################# ROBOTS.TXT ###################################
-# all people and machines allowed
-# Last updated: 2025-12
-################################################################################
+# All people and machines are welcome.
 User-agent: *
-Disallow: /api
-Disallow: /api/
-Disallow: /blog
-Disallow: /blog/
-Disallow: /404
-Disallow: /500
-
 Disallow: /harming/humans
 Disallow: /ignoring/human/orders
 Disallow: /harm/to/self

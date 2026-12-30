@@ -1,0 +1,172 @@
+@font-face { font-family: "Tilt Neon"; src: url(/fonts/tilt-neon-latin-400-normal.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Figtree; src: url(/fonts/figtree-latin-wght-normal.woff2) format("woff2"); font-weight: 300 900; font-display: swap; }
+
+/* Pineapple palette, from the logo. :where() lets every other palette win. */
+:where(:root), [data-theme="pineapple"] {
+  --color-neutral: 255, 255, 255;
+  --color-neutral-50: 249, 247, 254;
+  --color-neutral-100: 241, 237, 251;
+  --color-neutral-200: 224, 216, 244;
+  --color-neutral-300: 204, 193, 232;
+  --color-neutral-400: 172, 156, 212;
+  --color-neutral-500: 112, 90, 164;
+  --color-neutral-600: 84, 58, 140;
+  --color-neutral-700: 62, 32, 118;
+  --color-neutral-800: 35, 0, 89;
+  --color-neutral-900: 22, 0, 58;
+  --color-primary-50: 255, 254, 234;
+  --color-primary-100: 255, 252, 206;
+  --color-primary-200: 255, 249, 150;
+  --color-primary-300: 255, 246, 84;
+  --color-primary-400: 255, 242, 0;
+  --color-primary-500: 214, 178, 0;
+  --color-primary-600: 134, 98, 0;
+  --color-primary-700: 108, 78, 0;
+  --color-primary-800: 84, 60, 0;
+  --color-primary-900: 60, 42, 0;
+  --color-secondary-50: 240, 255, 236;
+  --color-secondary-100: 220, 253, 211;
+  --color-secondary-200: 186, 248, 168;
+  --color-secondary-300: 152, 240, 126;
+  --color-secondary-400: 118, 232, 90;
+  --color-secondary-500: 76, 188, 50;
+  --color-secondary-600: 36, 124, 20;
+  --color-secondary-700: 28, 98, 16;
+  --color-secondary-800: 22, 76, 14;
+  --color-secondary-900: 14, 52, 10;
+}
+
+:root {
+  --ink: rgb(var(--color-neutral-900));
+  --soft: rgb(var(--color-neutral-600));
+  --line: rgb(var(--color-neutral-200));
+  --page: rgb(var(--color-neutral));
+  --accent: rgb(var(--color-primary-700));
+  --display: "Tilt Neon", Figtree, system-ui, sans-serif;
+}
+:root.dark {
+  --ink: rgb(var(--color-neutral));
+  --soft: rgb(var(--color-neutral-300));
+  --line: rgb(var(--color-neutral-700));
+  --page: rgb(var(--color-neutral-800));
+  --accent: rgb(var(--color-primary-300));
+}
+
+:root:not(.dark):is([data-theme="noir"], [data-theme="forest"]) { --accent: rgb(var(--color-primary-900)); } /* their 700 is too pale on white */
+
+html { scroll-padding-top: 6rem; }
+body { font-family: Figtree, system-ui, sans-serif; }
+h1, h2, h3, .site-brand { font-family: var(--display) !important; font-weight: 400 !important; text-wrap: balance; }
+.prose { --tw-prose-body: var(--ink); }
+.prose a, .dark .prose a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* Header */
+.site-header-space { height: 7rem; flex: none; }
+.site-header { position: fixed; inset: 0 0 auto; z-index: 100; background: var(--page); border-bottom: 1px solid var(--line); }
+.site-header-row { position: relative; display: flex; align-items: center; gap: 1.5rem; max-width: 80rem; height: 4.25rem; margin: 0 auto; padding: 0 1.5rem; }
+@media (min-width: 640px) { .site-header-row { padding: 0 3.5rem; } }
+@media (min-width: 768px) { .site-header-row { padding: 0 6rem; } }
+@media (min-width: 1024px) { .site-header-row { padding: 0 8rem; } }
+.site-brand { display: flex; align-items: center; gap: .6rem; font-size: 1.5rem; color: var(--ink); }
+.site-brand .pineapple { height: 2.5rem; width: auto; stroke-width: 26; }
+.site-nav { margin-left: auto; }
+.site-nav ul { display: flex; gap: 1.6rem; margin: 0; padding: 0; list-style: none; }
+.site-nav a { font-size: 1.05rem; font-weight: 500; color: var(--soft); padding: .4rem 0; }
+.site-nav a:hover { color: var(--ink); }
+.site-nav a[aria-current] { color: var(--ink); box-shadow: 0 3px 0 -1px var(--accent); }
+.site-tools { display: flex; gap: .15rem; margin-right: -.6rem; }
+.site-tools button { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; color: var(--soft); }
+.site-tools button:hover { color: var(--ink); }
+#menu-toggle { display: none; }
+.dark .when-light, :root:not(.dark) .when-dark { display: none; }
+
+.palette { position: absolute; top: calc(100% + .5rem); right: 1.5rem; max-width: calc(100vw - 2rem); display: grid; grid-template-columns: repeat(3, 1fr); gap: .25rem; padding: .6rem; background: var(--page); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 32px rgba(var(--color-neutral-900), .35); }
+.palette[hidden] { display: none; }
+.palette button { display: flex; align-items: center; gap: .5rem; padding: .45rem .6rem; font-size: .95rem; color: var(--ink); border: 1px solid transparent; border-radius: 6px; }
+.palette button:hover { border-color: var(--line); }
+.palette button[aria-pressed="true"] { border-color: var(--accent); }
+.swatch { width: 1.15rem; height: 1.15rem; border-radius: 50%; border: 5px solid rgb(var(--color-neutral-800)); background: rgb(var(--color-primary-400)); outline: 1px solid var(--line); }
+
+/* The pineapple: glass tubes by day, lit at night */
+.pineapple-body { stroke: rgb(var(--color-primary-600)); }
+.pineapple-leaves { stroke: rgb(var(--color-secondary-600)); }
+.dark .pineapple-body { stroke: rgb(var(--color-primary-400)); }
+.dark .pineapple-leaves { stroke: rgb(var(--color-secondary-400)); }
+.sign .pineapple { width: 100%; height: auto; overflow: visible; }
+.dark .sign .pineapple-body { filter: drop-shadow(0 0 7px rgba(var(--color-primary-400), .85)) drop-shadow(0 0 26px rgba(var(--color-primary-400), .5)); }
+.dark .sign .pineapple-leaves { filter: drop-shadow(0 0 7px rgba(var(--color-secondary-400), .85)) drop-shadow(0 0 26px rgba(var(--color-secondary-400), .45)); }
+.sign.starting .pineapple { animation: start .7s linear; }
+@keyframes start { 0% { opacity: .25; } 30% { opacity: .9; } 45% { opacity: .35; } 100% { opacity: 1; } }
+
+/* Home */
+.home, .plain-page { max-width: 64rem; }
+.hero { display: grid; grid-template-columns: 1fr minmax(0, 17rem); align-items: center; gap: 3rem; min-height: min(34rem, calc(100vh - 9rem)); padding-bottom: 3rem; }
+.hero h1 { font-size: clamp(4rem, 11.5vw, 8.5rem); line-height: .95; letter-spacing: -.02em; margin: 0 0 1.5rem -.04em; }
+.hero-intro { max-width: 32rem; font-size: 1.3rem; line-height: 1.55; color: var(--soft); }
+.hero-intro p + p { margin-top: .75rem; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2rem; }
+.hero-actions a:not(.button), .section-head a, .project-links a { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+.hero-actions a:not(.button):hover, .section-head a:hover, .project-links a:hover { text-decoration-thickness: 3px; }
+.button { padding: .7rem 1.3rem; font-weight: 650; color: rgb(var(--color-neutral)); background: rgb(var(--color-neutral-900)); border-radius: 6px; }
+.button:hover { background: rgb(var(--color-neutral-700)); }
+.dark .button { color: rgb(var(--color-neutral-900)); background: rgb(var(--color-primary-300)); }
+.dark .button:hover { background: rgb(var(--color-primary-200)); }
+.sign { justify-self: end; width: 100%; cursor: pointer; }
+
+.home-section { padding: 2.75rem 0; border-top: 1px solid var(--line); }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+.section-head h2 { font-size: 2.1rem; line-height: 1.2; }
+
+/* Projects */
+.projects { margin: 0 !important; padding: 0 !important; list-style: none !important; }
+.projects > li { display: grid; grid-template-columns: 17rem 1fr; gap: .25rem 2rem; margin: 0; padding: 1.15rem 0; }
+.projects h3 { margin: 0; font-size: 1.5rem; line-height: 1.25; color: var(--ink); }
+.projects p { margin: 0; max-width: 36rem; }
+.projects .project-links { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin-top: .4rem; font-size: 1rem; }
+.projects .project-links span { color: var(--soft); }
+
+/* Posts */
+.post-row a { display: grid; grid-template-columns: 15rem 1fr; align-items: center; gap: 1.75rem; }
+.post-row a > div:only-child { grid-column: 1 / -1; }
+.post-row img { width: 100%; height: auto; border-radius: 6px; }
+.post-row h3 { font-size: 1.6rem; line-height: 1.25; color: var(--ink); }
+.post-row a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em; }
+.post-row p { margin-top: .3rem; }
+.post-row .post-meta { color: var(--soft); font-size: 1rem; }
+
+/* About, projects, now, uses, 404 */
+.plain-page h1 { font-size: clamp(2.75rem, 7vw, 4.25rem); line-height: 1.05; margin-bottom: 1.5rem; }
+.plain-page .prose > p, .plain-page .prose > ul:not(.projects) { max-width: 42rem; }
+.plain-page .prose h2 { margin-top: 2.25rem; font-size: 1.75rem; }
+.lost p { max-width: 34rem; }
+.sign-broken { width: 8rem; margin-bottom: 2rem; opacity: .55; transform: rotate(14deg); }
+
+/* Footer */
+#site-footer nav ul { flex-wrap: wrap; row-gap: .4rem; }
+#site-footer { margin-top: 3rem; }
+#site-footer nav, #site-footer p { color: var(--soft); }
+
+@media (max-width: 899px) {
+  #menu-toggle { display: grid; }
+  .site-tools { margin-left: auto; }
+  .site-nav { position: absolute; inset: 100% 0 auto; display: none; margin: 0; background: var(--page); border-bottom: 1px solid var(--line); }
+  .site-nav.open { display: block; }
+  .site-nav ul { flex-direction: column; gap: 0; padding: .5rem max(1.5rem, min(6rem, (100vw - 600px) / 1.75)) 1rem; }
+  .site-nav a { display: inline-block; padding: .65rem 0; font-size: 1.25rem; }
+}
+@media (max-width: 767px) {
+  .site-header-space { height: 6rem; }
+  .palette { left: 1rem; right: 1rem; grid-template-columns: repeat(2, 1fr); }
+  .hero { grid-template-columns: 1fr; gap: 2rem; min-height: 0; }
+  .hero h1 { font-size: clamp(3.5rem, 21vw, 6rem); }
+  .sign { order: -1; justify-self: start; width: 8.5rem; }
+  .projects > li { grid-template-columns: 1fr; }
+  .post-row a { grid-template-columns: 1fr; gap: 1rem; }
+  #site-footer nav ul { flex-direction: row; column-gap: 1.25rem; }
+  #site-footer nav li { margin: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .sign.starting .pineapple { animation: none; }
+}
