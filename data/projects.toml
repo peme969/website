@@ -43,7 +43,7 @@ source = "https://github.com/peme969/youtube-release-notifier"
 
 [[items]]
 name = "Contribution graph generator"
-about = "A small API that draws a GitHub contribution graph as an SVG."
-image = "contribution-graph.svg"
+about = "An API that draws a GitHub contribution graph as an SVG. The squares fly together to spell PEME first. It makes the Activity graph on this site."
+image = "contribution-graph.png"
 tools = ["python", "flask"]
 source = "https://github.com/peme969/github-contribution-graph-generator"

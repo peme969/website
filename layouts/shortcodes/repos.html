@@ -11,7 +11,7 @@
     <p class="repo-facts">
       {{ partial "repo-stats.html" . }}
       {{ if .language }}<span class="language"><i style="background:{{ .color | safeCSS }}"></i>{{ .language }}</span>{{ end }}
-      <span>{{ time.Format "Jan 2006" .updated }}</span>
+      <span>{{ time.Format "Jan 2006" (print .updated "-01") }}</span>
     </p>
   </li>
   {{- end }}

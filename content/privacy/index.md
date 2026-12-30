@@ -12,7 +12,7 @@ showRelatedContent: false
 showPagination: false
 ---
 
-**Last updated: December 29, 2026**
+**Last updated: December 30, 2026**
 
 This is the privacy policy for peme969.dev, a personal website and blog. The site has no accounts of its own, shows no ads, and I don't sell your information.
 
@@ -25,6 +25,10 @@ Blog posts have view and like counters that run on [Google Firebase](https://fir
 ### Comments
 
 Comments are powered by [giscus](https://giscus.app) and stored in GitHub Discussions. You can read them without signing in. To comment or react, you sign in with GitHub, and what you post is **public**, along with your GitHub username and profile picture. You can edit or delete your comments on GitHub. See [giscus's privacy policy](https://github.com/giscus/giscus/blob/main/PRIVACY-POLICY.md) and [GitHub's privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+
+### Activity graph
+
+The home and Projects pages load a picture of my GitHub activity from my own graph generator, which is hosted on [Vercel](https://vercel.com/legal/privacy-policy). Vercel receives your IP address and browser details when this happens.
 
 ### Email
 

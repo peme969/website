@@ -66,7 +66,7 @@
 
 To write a post, run `hugo new blog/my-post/index.md`. Put an image named `featured.jpg` next to it if you want a cover, and set `draft: false` when it's ready.
 
-Star counts and the activity calendar come from `data/github.json`, which a GitHub Action updates every day.
+Star counts come from `data/github.json`, which a GitHub Action checks every day. The activity graph comes live from [github-contribution-graph-generator](https://github.com/peme969/github-contribution-graph-generator).
 
 To preview the site on your computer, run `hugo server -D` and open http://localhost:1313. Cloudflare Pages puts every change to `main` online.
 
