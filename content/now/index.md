@@ -1,0 +1,10 @@
+---
+title: "Now"
+description: "What Peme969 is working on now."
+layout: plain
+---
+
+Updated December 30, 2026.
+
+- **[EverFrame](https://everframe.peme969.dev):** my YouTube banner now has artwork for all four seasons and shows subscribers gained or lost since the last update.
+- **This website:** I rebuilt it with a new design and the pages that were missing.

@@ -52,5 +52,20 @@
 
 </div>
 
+# Editing the site
+
+| To change | Edit |
+| --- | --- |
+| Home page intro | `content/_index.md` |
+| Projects | `data/projects.toml` (the first three are also on the home page) |
+| About, Now and Uses | `content/about`, `content/now`, `content/uses` |
+| Header and footer links | `config/_default/menus.en.toml` |
+| Colors, fonts and layout | `assets/css/custom.css` |
+
+To write a post, run `hugo new blog/my-post/index.md`. Put an image named `featured.jpg` next to it if you want a cover, and set `draft: false` when it's ready.
+
+To preview the site on your computer, run `hugo server -D` and open http://localhost:1313. Cloudflare Pages puts every change to `main` online.
+
 # Licenses
 - Blog content under <a href='LICENSE'>CC BY-ND 4.0</a>
+- Tilt Neon and Figtree fonts under the SIL Open Font License (see `static/fonts`)

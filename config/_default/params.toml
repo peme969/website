@@ -1,6 +1,8 @@
-colorScheme = "themes"
+description = "Peme969 makes bots, automations and websites, mostly with Python and JavaScript."
+images = ["og.png"]
+colorScheme = "themes" # the default palette, "pineapple", is in assets/css/custom.css
 defaultAppearance = "dark"
-autoSwitchAppearance = true
+autoSwitchAppearance = false
 enableSearch = true
 enableCodeCopy = true
 replyByEmail = false
@@ -11,7 +13,7 @@ giteaDefaultServer = "https://git.fsfe.org"
 forgejoDefaultServer = "https://v8.next.forgejo.org"
 
 [header]
-layout = "fixed"
+layout = "fixed-site"
 
 [footer]
 showMenu = true
@@ -19,17 +21,6 @@ showCopyright = true
 showThemeAttribution = true
 showAppearanceSwitcher = true
 showScrollToTop = true
-
-[homepage]
-layout = "background"
-showRecent = false
-showRecentItems = 5
-showMoreLink = false
-showMoreLinkDest = "/blog"
-cardView = true
-cardViewScreenWidth = false
-layoutBackgroundBlur = true
-homepageImage = "home.jpg"
 
 [article]
 showHero = true
@@ -62,10 +53,7 @@ showWordCount = true
 showZenMode = false
 
 [list]
-showHero = true
-heroStyle = "background"
-layoutBackgroundBlur = true
-layoutBackgroundHeaderSpace = true
+showHero = false
 showBreadcrumbs = false
 showSummary = true
 showViews = false
@@ -83,8 +71,7 @@ excludedKinds = [ "taxonomy", "term" ]
 
 [taxonomy]
 showTermCount = true
-showHero = true
-heroStyle = "background"
+showHero = false
 showBreadcrumbs = true
 showViews = false
 showLikes = false
@@ -92,8 +79,7 @@ showTableOfContents = true
 cardView = false
 
 [term]
-showHero = true
-heroStyle = "background"
+showHero = false
 showBreadcrumbs = true
 showViews = false
 showLikes = false

@@ -1,0 +1,15 @@
+<ul class="projects">
+  {{ range .items }}
+  <li>
+    <h3>{{ .name }}</h3>
+    <div>
+      <p>{{ .about }}</p>
+      <p class="project-links">
+        {{ with .site }}<a href="{{ . }}">Open</a>{{ end }}
+        <a href="{{ .source }}">Source</a>
+        <span>{{ .made }}</span>
+      </p>
+    </div>
+  </li>
+  {{ end }}
+</ul>

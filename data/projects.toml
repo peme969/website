@@ -1,0 +1,42 @@
+# Shown on /projects/, in this order. The first three are also on the home page.
+# Leave out "site" if there is nothing to open.
+
+[[items]]
+name = "EverFrame"
+about = "Redraws my YouTube channel banner every day with the current subscriber count and the next goal. The artwork changes with the season."
+made = "Python, GitHub Actions"
+site = "https://everframe.peme969.dev"
+source = "https://github.com/peme969/EverFrame"
+
+[[items]]
+name = "Avatar Editor"
+about = "Build an avatar in the browser from layers like hats, hair and backgrounds, see what it would cost in coins, and download it. Z! and I made it together."
+made = "JavaScript, Python"
+site = "https://avatar.peme969.dev"
+source = "https://github.com/peme969/avatar-editor"
+
+[[items]]
+name = "Hypria"
+about = "A dashboard in the style of an Arch Hyprland desktop, made for a tiny monitor. The weather panel asks for your own details when it opens."
+made = "HTML, CSS, JavaScript"
+site = "https://hypria.peme969.dev"
+source = "https://github.com/peme969/hypria"
+
+[[items]]
+name = "Pastebin"
+about = "A serverless pastebin with an API, expiring pastes and password protection."
+made = "JavaScript, Cloudflare Workers"
+site = "https://paste.peme969.dev"
+source = "https://github.com/peme969/pastebin"
+
+[[items]]
+name = "YouTube Video Release Notifier"
+about = "Checks a YouTube channel every day and emails you the link when there's a new video."
+made = "Python, GitHub Actions"
+source = "https://github.com/peme969/youtube-release-notifier"
+
+[[items]]
+name = "Contribution graph generator"
+about = "A small API that draws a GitHub contribution graph as an SVG."
+made = "Python, Flask"
+source = "https://github.com/peme969/github-contribution-graph-generator"
