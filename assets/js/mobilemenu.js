@@ -1,4 +1,4 @@
-// Replaces the theme's file of the same name: header menu, color picker and pineapple sign.
+// Replaces the theme's file of the same name: header menu, color picker, pineapple sign and motion.
 (function () {
   var root = document.documentElement;
   var byId = function (id) { return document.getElementById(id); };
@@ -57,4 +57,68 @@
     if (comments) comments.contentWindow.postMessage(
       { giscus: { setConfig: { theme: dark ? "catppuccin_mocha" : "catppuccin_latte" } } }, "https://giscus.app");
   }).observe(root, { attributes: true, attributeFilter: ["class"] });
+
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Switch on headings and project pictures as they come into view
+  var lights = document.querySelectorAll(".lights, .project");
+  if ("IntersectionObserver" in window && !still) {
+    var seen = new IntersectionObserver(function (entries) {
+      entries.filter(function (e) { return e.isIntersecting; }).forEach(function (e, n) {
+        e.target.style.setProperty("--n", n);
+        e.target.classList.add("on");
+        seen.unobserve(e.target);
+      });
+    }, { threshold: 0.2 });
+    lights.forEach(function (el) { seen.observe(el); });
+  } else {
+    lights.forEach(function (el) { el.classList.add("on"); });
+  }
+
+  // The lattice glows under the pointer, and the pineapple and icons lean toward it
+  var hero = document.querySelector(".hero");
+  if (hero && !still) {
+    var box = hero.querySelector(".hero-sign"), waiting = false, x, y, touch;
+    var within = function (v) { return Math.max(-1, Math.min(1, v)); };
+    window.addEventListener("pointermove", function (e) {
+      x = e.clientX; y = e.clientY; touch = e.pointerType === "touch";
+      if (waiting) return;
+      waiting = true;
+      requestAnimationFrame(function () {
+        waiting = false;
+        var h = hero.getBoundingClientRect(), b = box.getBoundingClientRect();
+        if (y > h.bottom) return;
+        // The lattice starts at the window's left edge, 7rem above the hero
+        hero.style.setProperty("--mx", x + "px");
+        hero.style.setProperty("--my", y - h.top + 7 * parseFloat(getComputedStyle(root).fontSize) + "px");
+        if (touch) return;
+        var px = within((x - b.left - b.width / 2) / (innerWidth / 2)), py = within((y - b.top - b.height / 2) / (innerHeight / 2));
+        box.style.setProperty("--px", px);
+        box.style.setProperty("--py", py);
+        box.style.setProperty("--ry", px * 24 + "deg");
+        box.style.setProperty("--rx", py * -16 + "deg");
+      });
+    }, { passive: true });
+  }
+
+  // "I make bots", "I make automations"... then the full list stays
+  var typed = byId("typed");
+  if (typed && !still) {
+    var words = JSON.parse(typed.dataset.words).concat(typed.textContent);
+    var word = 0, length = 0, deleting = false;
+    typed.textContent = "";
+    typed.classList.add("typing");
+    (function step() {
+      var text = words[word], last = word === words.length - 1;
+      length += deleting ? -1 : 1;
+      typed.textContent = text.slice(0, length);
+      if (!deleting && length === text.length) {
+        if (last) return setTimeout(function () { typed.classList.remove("typing"); }, 2400);
+        deleting = true;
+        return setTimeout(step, 1100);
+      }
+      if (deleting && length === 0) { deleting = false; word++; return setTimeout(step, 250); }
+      setTimeout(step, deleting ? 32 : last ? 42 : 75);
+    })();
+  }
 })();

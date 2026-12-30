@@ -6,7 +6,7 @@
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <ul>
         {{ range .Site.Menus.main }}
-        <li><a href="{{ .URL }}" {{ if or ($page.IsMenuCurrent "main" .) (and .Page (eq .Page $page)) }}aria-current="page"{{ else if and .Page (ne $page.Section "") (eq .Page.Section $page.Section) }}aria-current="true"{{ end }}>{{ .Name }}</a></li>
+        <li><a href="{{ .URL }}" {{ if or ($page.IsMenuCurrent "main" .) (and .Page (eq .Page $page)) }}aria-current="page"{{ else if and .Page (ne $page.Section "") (eq .Page.Section $page.Section) }}aria-current="true"{{ end }}>{{ with .Pre }}{{ partial "icon.html" (string .) }}{{ end }}{{ .Name }}</a></li>
         {{ end }}
       </ul>
     </nav>

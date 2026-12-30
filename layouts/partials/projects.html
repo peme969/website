@@ -1,13 +1,19 @@
+{{- $names := site.Data.tools.names -}}
 <ul class="projects">
   {{ range .items }}
-  <li>
-    <h3>{{ .name }}</h3>
-    <div>
+  {{ $image := resources.Get (print "projects/" .image) }}
+  <li class="project">
+    {{ with $image }}
+    {{ $src := . }}{{ if ne .MediaType.SubType "svg" }}{{ $src = .Resize "720x webp q80" }}{{ end }}
+    <div class="project-image"><img class="nozoom" src="{{ $src.RelPermalink }}" width="960" height="540" alt="" loading="lazy"></div>
+    {{ end }}
+    <div class="project-text">
+      <h3>{{ .name }}</h3>
       <p>{{ .about }}</p>
+      <ul class="project-tools">{{ range .tools }}<li>{{ partial "icon.html" . }}{{ index $names . }}</li>{{ end }}</ul>
       <p class="project-links">
-        {{ with .site }}<a href="{{ . }}">Open</a>{{ end }}
-        <a href="{{ .source }}">Source</a>
-        <span>{{ .made }}</span>
+        {{ with .site }}<a href="{{ . }}">{{ partial "icon.html" "globe" }}Open</a>{{ end }}
+        <a href="{{ .source }}">{{ partial "icon.html" "github" }}Source</a>
       </p>
     </div>
   </li>

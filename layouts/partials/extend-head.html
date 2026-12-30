@@ -9,5 +9,6 @@
       if (saved && (saved !== "avocado" || localStorage.getItem("theme-picked"))) palette = saved;
     } catch (e) {}
     document.documentElement.setAttribute("data-theme", palette);
+    document.documentElement.classList.add("js");
   })();
 </script>
