@@ -1,0 +1,3 @@
+{{- /* Stars and forks for one repo from data/github.json */ -}}
+{{- if gt (int .stars) 0 }}<a href="{{ .url }}/stargazers" aria-label="{{ .stars }} star{{ if ne (int .stars) 1 }}s{{ end }}">{{ partial "icon.html" "star" }}{{ lang.FormatNumber 0 .stars }}</a>{{ end }}
+{{- if gt (int .forks) 0 }}<a href="{{ .url }}/forks" aria-label="{{ .forks }} fork{{ if ne (int .forks) 1 }}s{{ end }}">{{ partial "icon.html" "fork" }}{{ lang.FormatNumber 0 .forks }}</a>{{ end -}}

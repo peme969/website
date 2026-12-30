@@ -58,12 +58,15 @@
 | --- | --- |
 | Home page intro | `content/_index.md` |
 | Projects | `data/projects.toml` (the first three are also on the home page) |
+| Repos hidden from "More on GitHub" | `data/hidden_repos.toml` |
 | Languages and tools on Uses | `data/tools.toml` |
 | About, Now and Uses | `content/about`, `content/now`, `content/uses` |
 | Header and footer links | `config/_default/menus.en.toml` |
 | Colors, fonts and layout | `assets/css/custom.css` |
 
 To write a post, run `hugo new blog/my-post/index.md`. Put an image named `featured.jpg` next to it if you want a cover, and set `draft: false` when it's ready.
+
+Star counts and the activity calendar come from `data/github.json`, which a GitHub Action updates every day.
 
 To preview the site on your computer, run `hugo server -D` and open http://localhost:1313. Cloudflare Pages puts every change to `main` online.
 

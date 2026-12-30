@@ -1,0 +1,19 @@
+{{- $shown := slice -}}
+{{- range site.Data.projects.items }}{{ $shown = $shown | append (lower .source) }}{{ end -}}
+<ul class="repos">
+  {{- range site.Data.github.repos }}
+  {{- if and .about (not (in $shown (lower .url))) (not (in site.Data.hidden_repos.names .name)) }}
+  <li>
+    <div>
+      <h3><a href="{{ .url }}">{{ .name }}</a></h3>
+      <p>{{ .about | emojify }}</p>
+    </div>
+    <p class="repo-facts">
+      {{ partial "repo-stats.html" . }}
+      {{ if .language }}<span class="language"><i style="background:{{ .color | safeCSS }}"></i>{{ .language }}</span>{{ end }}
+      <span>{{ time.Format "Jan 2006" .updated }}</span>
+    </p>
+  </li>
+  {{- end }}
+  {{- end }}
+</ul>

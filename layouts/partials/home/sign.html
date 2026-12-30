@@ -25,6 +25,11 @@
     {{ partial "projects.html" (dict "items" (first 3 .Site.Data.projects.items)) }}
   </section>
 
+  <section class="home-section">
+    <div class="section-head"><h2 class="lights">{{ partial "icon.html" "github" }}Activity</h2><a href="https://github.com/peme969">GitHub profile</a></div>
+    {{ partial "activity.html" . }}
+  </section>
+
   {{ with where .Site.RegularPages "Section" "blog" }}
   <section class="home-section">
     <div class="section-head"><h2 class="lights">{{ partial "icon.html" "pencil" }}Latest posts</h2><a href="{{ "/blog/" | relURL }}">All posts</a></div>

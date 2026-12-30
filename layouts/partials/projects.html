@@ -4,11 +4,15 @@
   {{ $image := resources.Get (print "projects/" .image) }}
   <li class="project">
     {{ with $image }}
-    {{ $src := . }}{{ if ne .MediaType.SubType "svg" }}{{ $src = .Resize "720x webp q80" }}{{ end }}
-    <div class="project-image"><img class="nozoom" src="{{ $src.RelPermalink }}" width="960" height="540" alt="" loading="lazy"></div>
+    {{ $src := . }}{{ $w := 960 }}{{ $h := 540 }}
+    {{ if ne .MediaType.SubType "svg" }}{{ $src = .Resize (printf "%dx webp q84" (int (math.Min 1200 .Width))) }}{{ $w = $src.Width }}{{ $h = $src.Height }}{{ end }}
+    <div class="project-image"><img class="nozoom" src="{{ $src.RelPermalink }}" width="{{ $w }}" height="{{ $h }}" alt="" loading="lazy"></div>
     {{ end }}
     <div class="project-text">
-      <h3>{{ .name }}</h3>
+      <div class="project-title">
+        <h3>{{ .name }}</h3>
+        {{ $source := lower .source }}{{ range site.Data.github.repos }}{{ if eq (lower .url) $source }}<p class="repo-facts">{{ partial "repo-stats.html" . }}</p>{{ end }}{{ end }}
+      </div>
       <p>{{ .about }}</p>
       <ul class="project-tools">{{ range .tools }}<li>{{ partial "icon.html" . }}{{ index $names . }}</li>{{ end }}</ul>
       <p class="project-links">
