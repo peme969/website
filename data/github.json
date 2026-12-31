@@ -13,7 +13,7 @@
     {"name": "node-chat-api", "about": "faster node JS chat API with image generation as well", "url": "https://github.com/peme969/node-chat-api", "stars": 3, "forks": 0, "updated": "2024-11", "language": "JavaScript", "color": "#f1e05a"},
     {"name": "My-Projects", "about": "All of my projects are here", "url": "https://github.com/peme969/My-Projects", "stars": 3, "forks": 0, "updated": "2024-01", "language": "HTML", "color": "#e34c26"},
     {"name": "github-contributions-graphs", "about": "A simple page that generates a contribution graph for your contributions since you signed up.", "url": "https://github.com/peme969/github-contributions-graphs", "stars": 2, "forks": 0, "updated": "2026-02", "language": "JavaScript", "color": "#f1e05a"},
-    {"name": "github-contribution-graph-generator", "about": "flask api for quick, no-cache github contribution graph generation", "url": "https://github.com/peme969/github-contribution-graph-generator", "stars": 2, "forks": 0, "updated": "2026-01", "language": "Python", "color": "#3572A5"},
+    {"name": "github-contribution-graph-generator", "about": "flask api for quick, no-cache github contribution graph generation", "url": "https://github.com/peme969/github-contribution-graph-generator", "stars": 2, "forks": 0, "updated": "2026-12", "language": "Python", "color": "#3572A5"},
     {"name": "about-me-shortly", "about": "Shortly about me!", "url": "https://github.com/peme969/about-me-shortly", "stars": 2, "forks": 0, "updated": "2025-11", "language": "HTML", "color": "#e34c26"},
     {"name": "hypria-api", "about": "api for hypria", "url": "https://github.com/peme969/hypria-api", "stars": 2, "forks": 0, "updated": "2025-08", "language": "JavaScript", "color": "#f1e05a"},
     {"name": "hypria", "about": "A nice looking (Arch) Hyprland Dashboard for a tiny monitor or just pure amazement :) (this is a web page)", "url": "https://github.com/peme969/hypria", "stars": 2, "forks": 0, "updated": "2025-11", "language": "HTML", "color": "#e34c26"},
@@ -22,7 +22,7 @@
     {"name": ".fyi", "about": "A simple app for my second domain (peme969.fyi) that is a linktree alternative! ", "url": "https://github.com/peme969/.fyi", "stars": 2, "forks": 0, "updated": "2025-08", "language": "HTML", "color": "#e34c26"},
     {"name": "website", "about": "My official, new and improved personal website & blog :sparkles:", "url": "https://github.com/peme969/website", "stars": 2, "forks": 0, "updated": "2026-12", "language": "HTML", "color": "#e34c26"},
     {"name": "web-terminal", "about": "", "url": "https://github.com/peme969/web-terminal", "stars": 2, "forks": 0, "updated": "2026-01", "language": "JavaScript", "color": "#f1e05a"},
-    {"name": "EverFrame", "about": "js my own dream lol", "url": "https://github.com/peme969/EverFrame", "stars": 0, "forks": 0, "updated": "2026-12", "language": "Python", "color": "#3572A5"},
+    {"name": "EverFrame", "about": "World’s first self-updating Youtube Channel Banner!", "url": "https://github.com/peme969/EverFrame", "stars": 0, "forks": 0, "updated": "2026-12", "language": "Python", "color": "#3572A5"},
     {"name": "veck-scripts", "about": "scripts i use for veck without having to login :3", "url": "https://github.com/peme969/veck-scripts", "stars": 0, "forks": 1, "updated": "2026-11", "language": "JavaScript", "color": "#f1e05a"}
   ]
 }
